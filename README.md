@@ -30,8 +30,8 @@ fictional.
 |------|-----------|
 | `response_analyzer.py` | The analyzer (CLI, Pandas) |
 | `data/emails.csv` | Sample email log: 28 messages, 4 fictional clients, 2–5 Nov 2026 |
-| `requirements.txt` | `pandas>=2.0` |
-| `tests/test_analyzer.py` | 5 tests (first-reply logic, unanswered mail, reply rate, formatting, sample data) |
+| `requirements.txt` | `pandas>=2.0,<3.0` |
+| `tests/test_analyzer.py` | 7 tests (first-reply logic, unanswered mail, reply rate, formatting, sample data) |
 | `output/report.md` | Sample report generated from the sample data |
 | `output/summary-by-client.csv` | Sample per-client summary |
 
@@ -85,6 +85,6 @@ See `output/report.md` for the full report.
 
 ## Test result
 
-All 5 tests pass (`python tests/test_analyzer.py` → "All tests passed.").
+All 7 tests pass (`python tests/test_analyzer.py` → "All tests passed.").
 Report numbers were also checked by hand against the sample data
 (median 35m, 2 breaches, 2 items on the follow-up list).

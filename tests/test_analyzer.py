@@ -63,13 +63,6 @@ def test_sample_data_loads():
     assert df["direction"].value_counts()["inbound"] == 14
 
 
-if __name__ == "__main__":
-    test_first_response_uses_earliest_reply()
-    test_unanswered_message_has_no_response_time()
-    test_reply_rate_and_breach_counts()
-    test_fmt_minutes()
-    test_sample_data_loads()
-    print("All tests passed.")
 
 
 def test_analyze_all_unanswered_does_not_crash():
@@ -94,3 +87,15 @@ def test_analyze_empty_input_does_not_crash():
     assert results["total_inbound"] == 0
     assert results["per_client"].empty
     assert results["agents"].empty
+
+
+
+if __name__ == "__main__":
+    test_first_response_uses_earliest_reply()
+    test_unanswered_message_has_no_response_time()
+    test_reply_rate_and_breach_counts()
+    test_fmt_minutes()
+    test_sample_data_loads()
+    test_analyze_all_unanswered_does_not_crash()
+    test_analyze_empty_input_does_not_crash()
+    print("All tests passed.")
