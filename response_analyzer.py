@@ -89,6 +89,32 @@ def fmt_minutes(minutes):
 def analyze(df, target_hours, now):
     """Compute every metric the report needs. Returns a dict of results."""
     responses = first_responses(df)
+    if responses.empty:
+        # Header-only / no-inbound input: return empty frames with the
+        # expected columns instead of crashing on sort_values / idxmax.
+        empty_client = pd.DataFrame(columns=[
+            "client", "inbound", "answered", "reply_rate_pct",
+            "median_response_min", "mean_response_min", "breaches",
+            "unanswered"])
+        return {
+            "responses": responses,
+            "answered": responses,
+            "total_inbound": 0,
+            "answered_count": 0,
+            "reply_rate": 0.0,
+            "breach_count": 0,
+            "breach_rate": 0.0,
+            "target_minutes": target_hours * 60,
+            "stale": responses,
+            "per_client": empty_client,
+            "busy_hours": pd.DataFrame(columns=["hour", "inbound"]),
+            "agents": pd.DataFrame(columns=[
+                "agent", "replies", "median_response_min"]),
+            "outbound_total": int((df["direction"] == "outbound").sum()) if len(df) else 0,
+            "period_start": pd.NaT,
+            "period_end": pd.NaT,
+            "now": now,
+        }
     answered = responses.dropna(subset=["response_minutes"])
     target_minutes = target_hours * 60
 
@@ -118,7 +144,14 @@ def analyze(df, target_hours, now):
             "breaches": int((g_answered["response_minutes"] > target_minutes).sum()),
             "unanswered": int(group["response_minutes"].isna().sum()),
         })
-    per_client_df = pd.DataFrame(per_client).sort_values("inbound", ascending=False)
+    per_client_df = pd.DataFrame(per_client)
+    if not per_client_df.empty:
+        per_client_df = per_client_df.sort_values("inbound", ascending=False)
+    else:
+        per_client_df = pd.DataFrame(columns=[
+            "client", "inbound", "answered", "reply_rate_pct",
+            "median_response_min", "mean_response_min", "breaches",
+            "unanswered"])
 
     # Busiest inbound hours (hour of day, 0-23).
     busy_hours = (
@@ -134,7 +167,12 @@ def analyze(df, target_hours, now):
             "replies": len(group),
             "median_response_min": round(group["response_minutes"].median(), 1),
         })
-    agents_df = pd.DataFrame(agent_rows).sort_values("replies", ascending=False)
+    agents_df = pd.DataFrame(agent_rows)
+    if not agents_df.empty:
+        agents_df = agents_df.sort_values("replies", ascending=False)
+    else:
+        agents_df = pd.DataFrame(columns=[
+            "agent", "replies", "median_response_min"])
 
     return {
         "responses": responses,
@@ -159,10 +197,13 @@ def analyze(df, target_hours, now):
 def render_report(results, target_hours):
     """Build the Markdown report text."""
     r = results
+    period = ("—" if pd.isna(r["period_start"]) else
+              f"{r['period_start']:%Y-%m-%d %H:%M} to "
+              f"{r['period_end']:%Y-%m-%d %H:%M}")
     lines = [
         "# Inbox Response Report",
         "",
-        f"Period: {r['period_start']:%Y-%m-%d %H:%M} to {r['period_end']:%Y-%m-%d %H:%M}  ",
+        f"Period: {period}  ",
         f"Checked at: {r['now']:%Y-%m-%d %H:%M}  ",
         f"First-response target: {target_hours:g} hours",
         "",

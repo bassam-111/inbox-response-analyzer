@@ -70,3 +70,27 @@ if __name__ == "__main__":
     test_fmt_minutes()
     test_sample_data_loads()
     print("All tests passed.")
+
+
+def test_analyze_all_unanswered_does_not_crash():
+    # No outbound replies at all: answered / agents are empty.
+    df = pd.DataFrame([{
+        "message_id": "a1", "thread_id": "T1", "direction": "inbound",
+        "sender": "c@example.com", "client": "Client A", "subject": "Help",
+        "sent_at": pd.Timestamp("2026-11-02 09:00"), "in_reply_to": ""}])
+    results = analyze(df, target_hours=4, now=pd.Timestamp("2026-11-02 12:00"))
+    assert results["total_inbound"] == 1
+    assert results["answered_count"] == 0
+    assert results["agents"].empty
+    assert len(results["per_client"]) == 1
+
+
+def test_analyze_empty_input_does_not_crash():
+    df = pd.DataFrame(columns=[
+        "message_id", "thread_id", "direction", "sender", "client",
+        "subject", "sent_at", "in_reply_to"])
+    df["sent_at"] = pd.to_datetime(df["sent_at"])
+    results = analyze(df, target_hours=4, now=pd.Timestamp("2026-11-02 12:00"))
+    assert results["total_inbound"] == 0
+    assert results["per_client"].empty
+    assert results["agents"].empty
