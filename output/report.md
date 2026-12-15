@@ -1,7 +1,7 @@
 # Inbox Response Report
 
-Period: 2026-11-02 09:12 to 2026-11-05 16:00  
-Checked at: 2026-11-06 09:00  
+Period: 2027-01-11 09:12 to 2027-01-14 16:00  
+Checked at: 2027-01-15 09:00  
 First-response target: 4 hours
 
 ## Headline
@@ -45,5 +45,5 @@ First-response target: 4 hours
 
 ## Needs follow-up
 
-- **Harbor Foods** — "New starter onboarding checklist" (from support@harborfoods.example, 2026-11-02 16:40, waiting 88h 20m)
-- **Acme Logistics** — "Driver shift cover for Thursday" (from ops@acmelogistics.example, 2026-11-04 12:20, waiting 44h 40m)
+- **Harbor Foods** — "New starter onboarding checklist" (from support@harborfoods.example, 2027-01-11 16:40, waiting 88h 20m)
+- **Acme Logistics** — "Driver shift cover for Thursday" (from ops@acmelogistics.example, 2027-01-13 12:20, waiting 44h 40m)

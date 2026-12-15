@@ -21,7 +21,7 @@ Usage
 -----
     pip install -r requirements.txt
     python response_analyzer.py data/emails.csv
-    python response_analyzer.py data/emails.csv --target-hours 2 --now "2026-11-06 09:00"
+    python response_analyzer.py data/emails.csv --target-hours 2 --now "2027-01-15 09:00"
     python response_analyzer.py data/emails.csv --report output/report.md --summary output/summary-by-client.csv
 
 The ``--now`` flag pins "current time" so the follow-up list is

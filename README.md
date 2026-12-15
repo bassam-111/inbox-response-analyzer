@@ -29,7 +29,7 @@ fictional.
 | File | What it is |
 |------|-----------|
 | `response_analyzer.py` | The analyzer (CLI, Pandas) |
-| `data/emails.csv` | Sample email log: 28 messages, 4 fictional clients, 2–5 Nov 2026 |
+| `data/emails.csv` | Sample email log: 28 messages, 4 fictional clients, 11–14 Jan 2027 |
 | `requirements.txt` | `pandas>=2.0,<3.0` |
 | `tests/test_analyzer.py` | 7 tests (first-reply logic, unanswered mail, reply rate, formatting, sample data) |
 | `output/report.md` | Sample report generated from the sample data |
@@ -44,10 +44,10 @@ pip install -r requirements.txt
 python response_analyzer.py data/emails.csv
 
 # Stricter 2-hour target, reproducible "now" for the follow-up list
-python response_analyzer.py data/emails.csv --target-hours 2 --now "2026-11-06 09:00"
+python response_analyzer.py data/emails.csv --target-hours 2 --now "2027-01-15 09:00"
 
 # Write the report and per-client summary to files
-python response_analyzer.py data/emails.csv --target-hours 4 --now "2026-11-06 09:00" \
+python response_analyzer.py data/emails.csv --target-hours 4 --now "2027-01-15 09:00" \
     --report output/report.md --summary output/summary-by-client.csv
 
 # Run the tests (pytest optional; plain python works too)
@@ -62,14 +62,14 @@ One row per message. `in_reply_to` is optional; threads are matched on
 
 ```csv
 message_id,thread_id,direction,sender,client,subject,sent_at,in_reply_to
-m001,T1,inbound,client@northwind.example,Northwind Retail,Invoice discrepancy,2026-11-02 09:12,
-m002,T1,outbound,Bassam Zafar,Northwind Retail,Re: Invoice discrepancy,2026-11-02 09:47,m001
+m001,T1,inbound,client@northwind.example,Northwind Retail,Invoice discrepancy,2027-01-11 09:12,
+m002,T1,outbound,Bassam Zafar,Northwind Retail,Re: Invoice discrepancy,2027-01-11 09:47,m001
 ```
 
 ## Sample output
 
 Report generated from `data/emails.csv` with the default 4-hour target
-(checked at 2026-11-06 09:00):
+(checked at 2027-01-15 09:00):
 
 - Inbound messages: **14**, answered: **12** (85.7% reply rate)
 - Median first response: **35m** · Mean: **2h 32m** · Slowest: **17h 30m**
